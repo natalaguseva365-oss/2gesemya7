@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Дом, в котором мы живём — развивающие игры для детей 7 лет | Подготовка к школе с Яшей</title>
+<meta name="description" content="Онлайн-занятие «Дом, в котором мы живём» для детей 7 лет: голоса семьи, слово и слог, лабиринт, счёт, скороговорка, задачки, пазл и семейный оркестр. Играем с папильоном Яшей, Наташей и Баловашкой!">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { width:100%; }
+  body { font-family:'Segoe UI', Arial, sans-serif; background:#EAF6EE; }
+  .app { width:100%; max-width:960px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column; align-items:center; }
+  .screen { display:none; width:100%; flex-direction:column; align-items:center; padding:10px 10px 16px; min-height:100vh; background:linear-gradient(180deg,#EAF6EE,#DFF0DF); }
+  .screen.on { display:flex; }
+  h1 { color:#2E7D32; font-size:clamp(28px,6.6vw,46px); text-align:center; margin:6px 0 2px; line-height:1.15; }
+  h2 { color:#2E7D32; font-size:clamp(22px,5.2vw,34px); text-align:center; margin:4px 4px 6px; }
+  p { color:#1A1A1A; font-size:clamp(20px,4.6vw,30px); text-align:center; }
+  .sub { color:#1A1A1A; font-size:clamp(19px,4.2vw,26px); text-align:center; }
+  .feedback { color:#1A1A1A; font-size:clamp(21px,4.8vw,30px); font-weight:bold; text-align:center; }
+  .green { color:#2E7D32; }
+  .vw { color:#D32F2F; }
+  .cn { color:#0D3C8F; }
+  .btn { background:#fff; border:3px solid #2E7D32; color:#1A1A1A; font-weight:bold; font-size:clamp(17px,3.8vw,23px); border-radius:14px; padding:10px 20px; min-height:56px; cursor:pointer; touch-action:manipulation; }
+  .btn:active { transform:scale(.96); }
+  .btn.green { background:#2E7D32; color:#fff; }
+  .btn.big { min-height:62px; padding:12px 30px; font-size:clamp(20px,4.6vw,26px); }
+  .topbar { width:100%; max-width:760px; display:flex; justify-content:space-between; align-items:center; padding:2px 4px 4px; }
+  .topbar .num { color:#2E7D32; font-size:clamp(15px,3.6vw,20px); }
+  .topbar .stars { font-size:clamp(14px,3.2vw,20px); letter-spacing:1px; }
+  .herohead { display:flex; align-items:center; justify-content:center; gap:8px; margin:2px 0 4px; }
+  .herohead img { width:clamp(66px,17vw,100px); height:clamp(66px,17vw,100px); border-radius:50%; object-fit:cover; border:3px solid #C8E6C9; }
+  .herohead h2 { margin:0; }
+  .reward { display:none; flex-direction:column; align-items:center; gap:8px; margin-top:6px; }
+  .reward.show { display:flex; }
+  .reward img { height:min(42vh,320px); max-width:92vw; object-fit:contain; border-radius:16px; }
+  .reward .big { color:#2E7D32; font-size:clamp(28px,6.4vw,44px); font-weight:bold; }
+  .vbtns { display:flex; gap:10px; justify-content:center; margin-top:8px; flex-wrap:wrap; }
+  .vbox { width:100%; max-width:min(720px,96vw); }
+  .vbox video { width:100%; max-height:34vh; object-fit:contain; display:block; background:transparent; }
+  .vbox.logo { max-width:min(400px,72vw); }
+  .vbox.logo video { max-height:38vh; }
+
+  /* семья на экране вопроса */
+  .famrow { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; max-width:min(720px,98vw); margin-top:4px; }
+  .fampic { display:flex; flex-direction:column; align-items:center; width:min(18vw,96px); opacity:0; transform:translateY(14px) scale(.9); animation:fampop .45s ease forwards; }
+  .fampic img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:50%; background:#fff; border:3px solid #C8E6C9; }
+  .fampic span { font-size:clamp(11px,2.8vw,15px); color:#1A1A1A; }
+  .twoppl { display:flex; gap:10px; justify-content:center; align-items:center; flex:1; width:100%; max-width:min(600px,96vw); }
+  .pp { display:flex; flex-direction:column; align-items:center; gap:6px; width:min(44vw,220px); }
+  .pp img { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:16px; background:#fff; border:3px solid #C8E6C9; }
+  .pp > span { font-size:clamp(15px,3.8vw,21px); font-weight:bold; color:#1A1A1A; text-align:center; }
+  .slot2.pre { background:#F1F8EE; border-color:#A5D6A7; }
+  .slot2.just { background:#DFF0DF; border-color:#2E7D32; animation:popin .3s ease; }
+  .tile:active { transform:scale(.94); }
+  @keyframes fampop { to { opacity:1; transform:translateY(0) scale(1); } }
+
+  /* задание 1: кто сказал */
+  .bubble { background:#fff; border:3px solid #C8E6C9; border-radius:18px; padding:10px 14px; max-width:min(720px,94vw); margin-top:2px; min-height:56px; display:flex; align-items:center; justify-content:center; }
+  .bubble .ph { font-size:clamp(20px,4.8vw,30px); font-weight:bold; text-align:center; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; width:100%; max-width:min(560px,96vw); margin-top:6px; }
+  .card { cursor:pointer; touch-action:manipulation; transition:transform .15s, opacity .2s; background:#fff; border-radius:14px; padding:4px; }
+  .card img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; border-radius:10px; }
+  .card .cap { font-size:clamp(15px,3.6vw,20px); font-weight:bold; text-align:center; }
+  .card.pick { transform:scale(1.08); }
+  .card.hide { opacity:.25; }
+  .shake { animation:shake .4s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-7px)} 75%{transform:translateX(7px)} }
+
+  /* задание 2: слово */
+  .taskpic { height:clamp(120px,24vh,210px); object-fit:contain; border-radius:14px; margin:2px 0; }
+  .slots { display:flex; gap:5px; justify-content:center; margin:4px 0; flex-wrap:nowrap; }
+  .slot2 { width:clamp(38px,9.6vw,54px); height:clamp(46px,11.4vw,62px); background:#fff; border:3px solid #2E7D32; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:clamp(22px,5.6vw,34px); font-weight:bold; }
+  .slot2 .ghost { opacity:.1; }
+  .tiles { display:flex; gap:12px; justify-content:center; flex-wrap:nowrap; margin-top:10px; }
+  .tile { width:clamp(60px,16.4vw,78px); height:clamp(60px,16.4vw,78px); background:#fff; border:4px solid #0D3C8F; border-radius:14px; font-size:clamp(30px,8vw,42px); font-weight:bold; cursor:pointer; touch-action:manipulation; box-shadow:0 3px 0 #C8E6C9; }
+  .tile:active { transform:scale(.94); }
+  .tile.point { animation:pointit 1.1s ease 2; }
+  @keyframes pointit { 0%,100%{transform:translateY(0)} 40%{transform:translateY(-7px)} }
+  .opts { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:6px 0; }
+  .opt { background:#fff; border:3px solid #2E7D32; color:#1A1A1A; font-weight:bold; font-size:clamp(19px,4.6vw,27px); border-radius:12px; min-width:64px; min-height:54px; padding:6px 14px; cursor:pointer; touch-action:manipulation; }
+  .opt:active { transform:scale(.95); }
+  .opt.pick { background:#DFF0DF; }
+  .wordopts { display:flex; flex-direction:column; gap:6px; align-items:center; width:100%; }
+  .wordopts .opt { width:min(320px,84vw); font-size:clamp(19px,4.6vw,26px); min-height:60px; }
+
+  /* задание 3: лабиринт */
+  .maze { display:grid; gap:4px; margin:6px 0 2px; }
+  .cell { width:clamp(48px,15.5vw,80px); height:clamp(48px,15.5vw,80px); border-radius:8px; background:#fff; display:flex; align-items:center; justify-content:center; position:relative; }
+  .maze.small .cell { width:clamp(34px,12.2vw,54px); height:clamp(34px,12.2vw,54px); border-radius:6px; }
+  .cell.wall { background:#BFDCC1; box-shadow:inset 0 0 0 2px #A5D6A7; }
+  .cell .yasha { width:86%; height:86%; object-fit:cover; border-radius:50%; }
+  .cell .goal { font-size:clamp(11px,2.9vw,15px); color:#2E7D32; font-weight:bold; text-align:center; line-height:1.05; }
+  .cell .goalimg { width:86%; height:86%; object-fit:cover; border-radius:50%; }
+  .cell .goalpic { width:92%; height:92%; object-fit:cover; border-radius:9px; display:block; }
+  .cell .goalball { position:absolute; right:-5px; bottom:-5px; width:58%; height:58%; object-fit:cover; border-radius:50%; border:2px solid #fff; background:#fff; }
+  .cell.flash { animation:wallflash .55s; }
+  @keyframes wallflash { 0%,100%{box-shadow:inset 0 0 0 2px #A5D6A7} 50%{box-shadow:inset 0 0 0 5px #C62828} }
+  .arrows { display:flex; flex-direction:column; align-items:center; gap:5px; margin-top:2px; }
+  .arrows .row { display:flex; gap:44px; }
+  .arr { width:clamp(52px,13vw,66px); height:clamp(46px,11vw,58px); border-radius:12px; border:3px solid #2E7D32; background:#fff; font-size:clamp(22px,5.4vw,30px); color:#2E7D32; font-weight:bold; cursor:pointer; touch-action:manipulation; }
+  .arr:active { transform:scale(.94); }
+
+  #t4body, #t6body, #t8body { justify-content:center; flex:1; width:100%; }
+    /* задание 4: домик-замочек */
+  .house { position:relative; width:clamp(120px,33vw,168px); margin:2px auto 0; transition:transform .3s; }
+  .house .roof { width:100%; height:clamp(38px,10vw,54px); background:#C62828; clip-path:polygon(50% 0, 100% 100%, 0 100%); }
+  .house .housebody { position:relative; width:100%; height:clamp(78px,21vw,104px); background:#FFF8E1; border:4px solid #8D6E63; border-top:none; border-radius:0 0 12px 12px; display:flex; align-items:center; justify-content:center; }
+  .house .housebody span { font-size:clamp(34px,9vw,52px); font-weight:bold; color:#1A1A1A; }
+  .lockicon { position:absolute; left:50%; bottom:-16px; transform:translateX(-50%); width:26px; height:28px; filter:drop-shadow(0 2px 4px rgba(0,0,0,.25)); }
+  .lockicon .shackle { position:absolute; left:50%; top:0; width:16px; height:14px; border:3px solid #8D6E63; border-bottom:none; border-radius:9px 9px 0 0; transform:translateX(-50%); transition:transform .45s, border-color .45s; }
+  .lockicon .lockbody { position:absolute; left:0; bottom:0; width:26px; height:16px; background:#8D6E63; border-radius:4px; transition:background .45s; }
+  .house.open .lockicon .lockbody { background:#2E7D32; }
+  .house.open .lockicon .shackle { border-color:#2E7D32; transform:translateX(-50%) translateY(-3px) rotate(-18deg); }
+  .house.open { transform:scale(1.06); }
+  .house.open .housebody { border-color:#2E7D32; box-shadow:0 0 0 4px #C8E6C9 inset; }
+  /* задание 4: ключики */
+  .lockwrap { margin:2px 0 0; }
+  .lock { width:clamp(92px,24vw,130px); height:clamp(92px,24vw,130px); border-radius:16px; background:#F1F8EE; border:5px solid #2E7D32; display:flex; align-items:center; justify-content:center; position:relative; transition:transform .3s; }
+  .lock.open { transform:rotate(-8deg) scale(1.06); }
+  .lock span { font-size:clamp(30px,8vw,50px); font-weight:bold; color:#1A1A1A; }
+  .keys { display:flex; gap:8px; justify-content:center; margin-top:8px; flex-wrap:wrap; }
+  .key { background:#fff; border:3px solid #2E7D32; border-radius:12px; padding:6px 10px; min-width:86px; min-height:58px; cursor:pointer; touch-action:manipulation; }
+  .key .expr { font-size:clamp(19px,4.8vw,27px); font-weight:bold; color:#1A1A1A; }
+  .key .kr { font-size:clamp(14px,3.4vw,18px); color:#2E7D32; }
+  .key:active { transform:scale(.95); }
+
+  /* скороговорка */
+  .biggreen { color:#2E7D32; font-size:clamp(34px,8.4vw,62px); font-weight:bold; text-align:center; margin:2px 0 0; }
+  .circles { display:flex; gap:12px; justify-content:center; margin-top:6px; }
+  .circ { width:clamp(50px,13vw,66px); height:clamp(50px,13vw,66px); border-radius:50%; border:4px solid #A5D6A7; background:#fff; color:#2E7D32; font-size:clamp(20px,5vw,28px); font-weight:bold; cursor:pointer; touch-action:manipulation; }
+  .circ.on { background:#2E7D32; color:#fff; border-color:#2E7D32; }
+  .secret { background:#fff; border:3px solid #C8E6C9; border-radius:14px; padding:8px 12px; margin-top:8px; max-width:min(720px,94vw); }
+  .secret p { font-size:clamp(18px,4.2vw,24px); }
+
+  /* задачки */
+  .itemsrow { display:flex; gap:4px; justify-content:center; flex-wrap:wrap; max-width:min(720px,96vw); margin-top:2px; }
+  .item { width:clamp(26px,6.4vw,38px); height:clamp(26px,6.4vw,38px); border-radius:7px; object-fit:cover; background:#fff; transition:opacity .3s; }
+  .item.eaten { opacity:.25; }
+  .expr { font-size:clamp(26px,6.6vw,42px); font-weight:bold; color:#1A1A1A; margin:6px 0 0; letter-spacing:.02em; }
+
+  /* пазл */
+  .puzwrap { position:relative; display:flex; flex-direction:column; align-items:center; justify-content:center; flex:1; }
+  .puzgrid { position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:3px; width:min(74vw,300px); }
+  .ghost { position:absolute; inset:0; background-size:cover; opacity:.14; border-radius:10px; }
+  .puzpeek { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:10px; z-index:6; box-shadow:0 6px 20px rgba(0,0,0,.18); animation:peekOut .35s ease 0.85s forwards; }
+  @keyframes peekOut { to { opacity:0; visibility:hidden; } }
+  .puzcell { position:relative; aspect-ratio:1/1; border:2px dashed #A5D6A7; border-radius:8px; background:rgba(255,255,255,.35); cursor:pointer; }
+  .puzcell img { width:100%; height:100%; object-fit:cover; border-radius:6px; display:block; }
+  .puzcell.done { border-style:solid; border-color:#C8E6C9; }
+  .puztray { display:grid; grid-template-columns:repeat(5,1fr); gap:5px; width:min(74vw,300px); margin-top:10px; }
+  .piece { width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:7px; cursor:pointer; touch-action:manipulation; background:#fff; }
+  .piece.sel { transform:scale(1.12); box-shadow:0 0 0 3px #2E7D32; }
+
+  /* оркестр */
+  .orch { display:flex; gap:10px; justify-content:center; margin-top:4px; }
+  .orchbtn { border:4px solid #C8E6C9; border-radius:50%; background:#fff; width:clamp(78px,21vw,110px); height:clamp(78px,21vw,110px); padding:0; overflow:hidden; cursor:pointer; touch-action:manipulation; transition:transform .12s, border-color .12s; }
+  .orchbtn img { width:100%; height:100%; object-fit:cover; }
+  .orchbtn.beat { transform:scale(1.12); border-color:#2E7D32; }
+  .strip { display:flex; gap:6px; justify-content:center; margin-top:8px; min-height:44px; }
+  .strip img { width:clamp(30px,7.4vw,42px); height:clamp(30px,7.4vw,42px); border-radius:50%; object-fit:cover; opacity:.9; }
+
+  /* финал */
+  .starline { font-size:52px; line-height:1; margin:2px 0 0; }
+  .deeds { display:grid; grid-template-columns:1fr 1fr; gap:8px; width:min(560px,94vw); margin-top:8px; }
+  .deed { background:#fff; border:3px solid #C8E6C9; border-radius:14px; padding:5px; cursor:pointer; touch-action:manipulation; }
+  .deed img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:9px; display:block; }
+  .deed span { display:block; font-size:clamp(13px,3.2vw,17px); font-weight:bold; color:#1A1A1A; text-align:center; }
+  .deed.on { border-color:#2E7D32; box-shadow:0 0 0 3px #A5D6A7; }
+
+  /* грустный герой при ошибке */
+  .sadpop { position:fixed; right:8px; bottom:86px; width:min(26vw,120px); opacity:0; pointer-events:none; transition:opacity .18s, transform .18s; transform:translateY(8px); z-index:60; }
+  .sadpop.show { opacity:1; transform:translateY(0); }
+  .sadpop img { width:100%; border-radius:14px; border:3px solid #C8E6C9; background:#fff; }
+
+  .fadein { animation:fadin .45s ease; }
+  @keyframes fadin { from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:translateY(0)} }
+  .pop { animation:popin .35s ease; }
+  @keyframes popin { 0%{transform:scale(.8)} 60%{transform:scale(1.08)} 100%{transform:scale(1)} }
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="sadpop" id="sadPop"><img id="sadImg" src="images/yasha_dumaet.jpg" alt=""></div>
+
+<!-- ТИТУЛ -->
+<div class="screen on" id="scr-title">
+  <div class="vbox logo">
+    <video id="logoV" muted loop playsinline preload="auto" poster="video/logo_poster.jpg" src="video/logo.mp4"></video>
+  </div>
+  <h1>Дом, в котором мы живём</h1>
+  <p class="sub green">Развивающие игры для детей 7 лет</p>
+  <div style="margin-top:12px"><button class="btn big" data-click="startGame()">▶ Играть</button></div>
+</div>
+
+<!-- ЭКРАН 2. ВИДЕО И НАДПИСЬ -->
+<div class="screen" id="scr-vhod">
+  <div class="topbar"><span class="num">Начало</span><span class="stars"></span></div>
+  <div class="vbox">
+    <video id="vVhod" playsinline preload="metadata" poster="video/vhod_poster.jpg" src="video/vhod.mp4"></video>
+  </div>
+  <p class="sub green" style="margin-top:6px;">Послушай стихотворение</p>
+  <div class="vbtns"><button class="btn" data-click="playVid('vVhod')">▶ Послушать</button></div>
+  <div class="vbtns" style="margin-top:auto;padding-top:12px;"><button class="btn green" data-click="goScreen('scr-t1')">Дальше ➡</button></div>
+</div>
+
+<!-- ЗАДАНИЕ 1. КТО СКАЗАЛ -->
+<div class="screen" id="scr-t1">
+  <div class="topbar"><span class="num">Задание 1 из 8 · голос <span id="t1n">1</span> из 4</span><span class="stars"></span></div>
+  <div class="herohead"><img src="images/yasha_ura.jpg" alt="Яша"><h2>Кто сказал?</h2></div>
+  <div class="bubble"><span class="ph" id="t1phrase">…</span></div>
+  <div class="vbtns" id="t1listenBox" style="margin-top:6px;"><button class="btn" data-click="t1listen()">🔊 Послушать ещё раз</button></div>
+  <div class="grid2" id="t1grid"></div>
+  <div class="reward" id="t1rew">
+    <img src="images/yasha_serdechki.jpg" alt="Яша"><div class="big">Задание пройдено!</div>
+    <div class="vbtns"><button class="btn" data-click="resetT1()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-t2')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="t1skip" style="display:none;margin-top:8px;" data-click="t1finish()">Пропустить ➡</button>
+</div>
+
+<!-- ЗАДАНИЕ 2. СОБЕРИ СЛОВО -->
+<div class="screen" id="scr-t2">
+  <div class="topbar"><span class="num">Задание 2 из 8 · слово <span id="t2step">1</span> из 3</span><span class="stars"></span></div>
+  <div class="herohead"><img src="images/natasha_ura.jpg" alt="Наташа"><h2>Собери слово</h2></div>
+  <div id="t2body">
+    <div id="t2s1" style="display:flex;flex-direction:column;align-items:center;">
+      <img class="taskpic" id="t2pic" src="images/babushka.jpg" alt="">
+      <div class="slots" id="t2slots"></div>
+      <p class="sub green" style="font-size:clamp(15px,3.6vw,19px);margin-top:8px;">Нажми на букву</p>
+      <p class="sub" id="t2prog" style="font-size:clamp(14px,3.4vw,18px);color:#2E7D32;">Поставлено: 0 из 4</p>
+      <div class="tiles" id="t2tiles"></div>
+    </div>
+    <div id="t2s2" style="display:none;flex-direction:column;align-items:center;">
+      <p class="feedback green" id="t2done" style="font-size:clamp(20px,4.6vw,28px);">Слово собрано!</p>
+      <img class="taskpic" id="t2p2" src="" alt="" style="height:clamp(110px,24vh,200px);">
+      <p id="t2word2" style="font-weight:bold;font-size:clamp(30px,7.6vw,48px);margin:2px 0 4px;"></p>
+      <p class="sub green" id="t2ask">Найди первый слог</p>
+      <div class="opts" id="t2syl"></div>
+    </div>
+  </div>
+  <div class="reward" id="t2rew">
+    <img src="images/natasha_serdechki.jpg" alt="Наташа"><div class="big">Задание пройдено!</div>
+    <div class="vbtns"><button class="btn" data-click="resetT2()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-t3')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="t2skip" style="display:none;margin-top:8px;" data-click="t2finish()">Пропустить ➡</button>
+</div>
+
+<!-- ЗАДАНИЕ 3. ЛАБИРИНТ -->
+<div class="screen" id="scr-t3">
+  <div class="topbar"><span class="num">Задание 3 из 8 · проход <span id="t3run">1</span> из 2</span><span class="stars"></span></div>
+  <div class="herohead"><img id="t3hero" src="images/yasha_ura.jpg" alt="Яша"><h2 id="t3title">Помоги Яше добраться</h2></div>
+  <div id="t3body" style="display:flex;flex-direction:column;align-items:center;">
+    <p class="sub" id="t3goal">Яша идёт на кухню</p>
+    <img id="t3goalimg" src="" alt="" style="display:none;height:11vh;border-radius:12px;margin:2px 0;">
+    <div class="maze" id="t3maze"></div>
+    <div class="arrows">
+      <button class="arr" data-click="t3move(-1,0)">↑</button>
+      <div class="row"><button class="arr" data-click="t3move(0,-1)">←</button><button class="arr" data-click="t3move(0,1)">→</button></div>
+      <button class="arr" data-click="t3move(1,0)">↓</button>
+    </div>
+  </div>
+  <div class="reward" id="t3rew">
+    <img src="images/yasha_serdechki.jpg" alt="Яша"><div class="big">Задание пройдено!</div>
+    <div class="vbtns"><button class="btn" data-click="resetT3()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-t4')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="t3skip" style="display:none;margin-top:8px;" data-click="t3finish()">Пропустить ➡</button>
+</div>
+
+<!-- ЗАДАНИЕ 4. КЛЮЧИКИ -->
+<div class="screen" id="scr-t4">
+  <div class="topbar"><span class="num">Задание 4 из 8 · замок <span id="t4i">1</span> из 5</span><span class="stars"></span></div>
+  <div class="herohead"><img src="images/balovashka_ura.jpg" alt="Баловашка"><h2>Помоги Баловашке подобрать ключик</h2></div>
+  <div id="t4body" style="display:flex;flex-direction:column;align-items:center;">
+    <div class="house" id="t4lock">
+      <div class="roof"></div>
+      <div class="housebody"><span id="t4num">12</span><div class="lockicon" id="t4pad"><span class="shackle"></span><span class="lockbody"></span></div></div>
+    </div>
+    <p class="sub green" style="margin-top:2px;">...и замочек откроется!</p>
+    <p class="expr" id="t4expr" style="min-height:1.15em;margin-top:4px;"></p>
+    <div class="keys" id="t4keys"></div>
+  </div>
+  <div class="reward" id="t4rew">
+    <img src="images/balovashka_serdechki.jpg" alt="Баловашка"><div class="big">Задание пройдено!</div>
+    <div class="vbtns"><button class="btn" data-click="resetT4()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-t5')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="t4skip" style="display:none;margin-top:8px;" data-click="t4finish()">Пропустить ➡</button>
+</div>
+
+<!-- ЗАДАНИЕ 5. СКОРОГОВОРКА -->
+<div class="screen" id="scr-t5">
+  <div class="topbar"><span class="num">Задание 5 из 8</span><span class="stars"></span></div>
+  <p class="biggreen">Скороговорка</p>
+  <p class="sub green" style="font-weight:bold;">Повтори три раза!</p>
+  <p class="sub" style="font-size:clamp(15px,3.6vw,19px);">Сначала медленно, потом быстрее</p>
+  <div class="vbox" style="margin-top:6px;">
+    <video id="vSkor" playsinline preload="metadata" poster="video/skorogovorka_poster.jpg" src="video/skorogovorka.mp4"></video>
+  </div>
+  <div class="vbtns"><button class="btn" data-click="playVid('vSkor')">▶ Послушать</button></div>
+  <p id="t5text" style="font-size:clamp(24px,6vw,38px);font-weight:bold;line-height:1.25;margin-top:8px;max-width:min(720px,94vw);"></p>
+  <div class="secret" id="t5secret" style="display:none;">
+    <p><b>Секрет:</b> слово «<span class="vw">се</span><span class="cn">мь</span><span class="vw">я</span>» — это «семь я».
+    В семье семь я — вся наша семья!</p>
+  </div>
+  <div class="vbtns" id="t5next"><button class="btn green" data-click="goScreen('scr-t6')">Дальше ➡</button></div>
+</div>
+
+<!-- ЗАДАНИЕ 6. ЗАДАЧКИ -->
+<div class="screen" id="scr-t6">
+  <div class="topbar"><span class="num">Задание 6 из 8 · задача <span id="t6i">1</span> из 3</span><span class="stars"></span></div>
+  <div class="herohead"><img src="images/natasha_ura.jpg" alt="Наташа"><h2>Помоги Наташе: задачки</h2></div>
+  <div id="t6body" style="display:flex;flex-direction:column;align-items:center;">
+    <p class="sub" id="t6task"></p>
+    <div class="itemsrow" id="t6items"></div>
+    <p class="sub green" id="t6expr" style="font-size:clamp(16px,3.8vw,21px);"></p>
+    <p class="expr" id="t6ask2"></p>
+    <div id="t6sol" style="text-align:center;margin-top:2px;"></div>
+    <div class="opts" id="t6opts"></div>
+  </div>
+  <div class="reward" id="t6rew">
+    <img src="images/natasha_serdechki.jpg" alt="Наташа"><div class="big">Задание пройдено!</div>
+    <div class="vbtns"><button class="btn" data-click="resetT6()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-t7')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="t6skip" style="display:none;margin-top:8px;" data-click="t6finish()">Пропустить ➡</button>
+</div>
+
+<!-- ЗАДАНИЕ 7. СОБЕРИ КАРТИНКУ -->
+<div class="screen" id="scr-t7">
+  <div class="topbar"><span class="num">Задание 7 из 8 · этап <span id="t7stage">1</span> из 2 · <span id="t7n">0</span> из 9</span><span class="stars"></span></div>
+  <div class="herohead"><img src="images/yasha_ura.jpg" alt="Яша"><h2>Собери картинку</h2></div>
+  <div id="t7body" class="puzwrap">
+    <div class="puzgrid" id="t7grid"></div>
+    <div class="puztray" id="t7tray"></div>
+  </div>
+  <div class="reward" id="t7rew">
+    <img src="images/yasha_ura.jpg" alt="Яша"><div class="big">Задание пройдено!</div>
+    <div class="vbtns"><button class="btn" data-click="resetT7()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-t8')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="t7skip" style="display:none;margin-top:8px;" data-click="t7finish()">Пропустить ➡</button>
+</div>
+
+<!-- ЗАДАНИЕ 8. ОРКЕСТР -->
+<div class="screen" id="scr-t8">
+  <div class="topbar"><span class="num">Задание 8 из 8 · ритм <span id="t8i">1</span> из 4</span><span class="stars"></span></div>
+  <div class="herohead"><img src="images/balovashka_ura.jpg" alt="Баловашка"><h2>Семейный оркестр</h2></div>
+  <div id="t8body" style="display:flex;flex-direction:column;align-items:center;">
+    <p class="sub" id="t8hint" style="display:none;">Нажми «Послушать ритм» и повторяй</p>
+    <div class="orch" id="t8btns"></div>
+    <div class="strip" id="t8strip"></div>
+    <div class="vbtns"><button class="btn" data-click="t8play()">🔊 Послушать ритм</button></div>
+  </div>
+  <div class="reward" id="t8rew">
+    <img src="images/balovashka_serdechki.jpg" alt="Баловашка"><div class="big">Задание пройдено!</div>
+    <div class="vbtns"><button class="btn" data-click="resetT8()">🔄 Ещё разок</button><button class="btn green" data-click="goScreen('scr-itog')">Дальше ➡</button></div>
+  </div>
+  <button class="btn" id="t8skip" style="display:none;margin-top:8px;" data-click="t8finish()">Пропустить ➡</button>
+</div>
+
+<!-- ИТОГ -->
+<div class="screen" id="scr-itog">
+  <div class="topbar"><span class="num">Итог</span><span class="stars"></span></div>
+  <div class="vbox">
+    <video id="vItog" playsinline preload="metadata" poster="video/itog_poster.jpg" src="video/itog.mp4"></video>
+  </div>
+  <div class="vbtns"><button class="btn" data-click="playVid('vItog')">▶ Послушать</button></div>
+  <p class="sub" style="margin-top:10px;font-family:Georgia,'Times New Roman',serif;font-style:italic;color:#2E7D32;font-size:clamp(21px,5vw,30px);">
+    «У дома есть стены, окошки и крыша. Семья там, где любят, поддержат, услышат»
+  </p>
+  <div class="vbtns"><button class="btn green" data-click="goScreen('scr-final')">Дальше ➡</button></div>
+</div>
+
+<!-- ФИНАЛ -->
+<div class="screen" id="scr-final">
+  <div class="starline">⭐</div>
+  <div class="vbox" style="max-width:min(560px,92vw);margin-top:4px;">
+    <video id="vZvez" playsinline preload="metadata" poster="video/zvezdochka_poster.jpg" src="video/zvezdochka.mp4"></video>
+  </div>
+  <div class="vbtns"><button class="btn" data-click="playVid('vZvez')">▶ Посмотреть: звёздочка!</button></div>
+  <p class="feedback green" style="margin-top:8px;">Моё семейное дело</p>
+  <div class="deeds" id="deeds"></div>
+  <p class="sub" id="deedDone" style="display:none;margin-top:6px;color:#2E7D32;font-weight:bold;">Вот твоё семейное дело на сегодня. Маме будет очень приятно!</p>
+  <div class="vbtns"><button class="btn" id="againBtn" style="display:none;" data-click="location.reload()">🔄 Сыграть ещё раз</button></div>
+</div>
+
+</div>
+
+<script>
+'use strict';
+
+
+/* ===== ЗВУК ===== */
+var curAudio = null, voiceTimers = [], tones = [], sndToken = 0;
+function hush() {
+  sndToken++;                                  /* всё, что ждало своей очереди, отменяется */
+  if (curAudio) { try { curAudio.pause(); } catch (e) {} curAudio = null; }
+  document.querySelectorAll('video').forEach(function (v) { try { if (!v.muted) v.pause(); } catch (e) {} });
+  voiceTimers.forEach(clearTimeout); voiceTimers = [];
+}
+function hushTones() {
+  tones.forEach(function (o) { try { o.stop(); } catch (e) {} });
+  tones = [];
+}
+function playSound(name, after) {
+  hush();
+  var tok = sndToken;
+  var a = new Audio('sounds/' + name + '.mp3');
+  curAudio = a;
+  var done = false;
+  function fin() {
+    if (done) return;
+    done = true;
+    if (curAudio === a) curAudio = null;
+    if (after && tok === sndToken) after();     /* не запускаем следующую реплику поверх новой */
+  }
+  a.addEventListener('error', function () { fin(); }, { once: true });
+  a.addEventListener('ended', fin, { once: true });
+  a.play().catch(function () { fin(); });
+}
+var GOODS = ['good_molodec', 'good_umnichka', 'good_verno', 'good_da', 'good_tochno', 'good_konechno', 'good_horosho', 'good_ugu', 'good_vnimatelnyj'];
+var BADS = ['bad_pochti', 'bad_podumaj', 'bad_ne_sovsem'];
+var gi = 0, bi = 0;
+function praise() { playSound(GOODS[gi % GOODS.length]); gi++; }
+function almost() { playSound(BADS[bi % BADS.length]); bi++; }
+function playVid(id) {
+  var v = document.getElementById(id);
+  hush();
+  v.muted = false;
+  v.play().catch(function () { v.muted = true; v.play().catch(function () {}); });
+}
+
+/* голос Наташи: играем, если файл уже записан, иначе молча идём дальше */
+var HAVE = {};    /* голос теперь играется напрямую, предзагрузка не нужна */
+
+function say(k, after) {
+  /* играем всегда: если файла нет — обработчик ошибки просто идёт дальше */
+  playSound(k, after);
+}
+
+/* грустный герой при ошибке */
+var HEROES = { yasha: 'images/yasha_dumaet.jpg', natasha: 'images/natasha_dumaet.jpg', balovashka: 'images/balovashka_dumaet.jpg' };
+var curHero = 'yasha', sadTimer = null;
+function setHero(h) { curHero = h; document.getElementById('sadImg').src = HEROES[h]; }
+function showSad() {
+  var p = document.getElementById('sadPop');
+  p.classList.add('show');
+  clearTimeout(sadTimer);
+  sadTimer = setTimeout(function () { p.classList.remove('show'); }, 1500);
+}
+
+/* ===== ЭКРАНЫ ===== */
+var curScreen = 'scr-title';
+var ONSHOW = {
+  'scr-vhod': function () { preloadV('vVhod'); },
+  'scr-t1': function () { setHero('yasha'); resetT1(); },
+  'scr-t2': function () { setHero('natasha'); resetT2(); },
+  'scr-t3': function () { setHero('yasha'); resetT3(); },
+  'scr-t4': function () { setHero('balovashka'); resetT4(); },
+  'scr-t5': function () { preloadV('vSkor'); t5init(); },
+  'scr-t6': function () { setHero('natasha'); resetT6(); },
+  'scr-t7': function () { setHero('yasha'); resetT7(); },
+  'scr-t8': function () { setHero('balovashka'); resetT8(); },
+  'scr-itog': function () { preloadV('vItog'); },
+  'scr-final': function () { preloadV('vZvez'); buildDeeds(); }
+};
+function showScreen(id) {
+  hush(); hushTones();
+  document.querySelectorAll('.screen').forEach(function (s) { s.classList.remove('on'); });
+  document.getElementById(id).classList.add('on');
+  curScreen = id;
+  if (id === 'scr-title') { var lv = document.getElementById('logoV'); lv.play().catch(function () {}); }
+  if (ONSHOW[id]) ONSHOW[id]();
+  window.scrollTo(0, 0);
+}
+function goScreen(id) { showScreen(id); }
+function preloadV(id) { var v = document.getElementById(id); v.preload = 'auto'; v.load(); }
+function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+/* отклик на КАСАНИЕ (pointerdown) и на мышь — чтобы кнопка не молчала */
+function tap(el, fn) {
+  var last = 0;
+  function h(e) {
+    var t = Date.now();
+    if (t - last < 400) return;
+    last = t;
+    fn.call(el, e);
+  }
+  el.addEventListener('pointerdown', h);
+  el.addEventListener('click', h);
+  el.style.touchAction = 'manipulation';
+}
+function pw(text) {
+  var out = '';
+  for (var i = 0; i < text.length; i++) {
+    var ch = text[i];
+    if ('аеёиоуыэюяАЕЁИОУЫЭЮЯ'.indexOf(ch) >= 0) out += '<span class="vw">' + ch + '</span>';
+    else if ('бвгджзйклмнпрстфхцчшщъьБВГДЖЗЙКЛМНПРСТФХЦЧШЩЪЬ'.indexOf(ch) >= 0) out += '<span class="cn">' + ch + '</span>';
+    else out += ch;
+  }
+  return out;
+}
+
+/* зона прыжка (для раундов) */
+var starState = [0,0,0,0,0,0,0,0];
+function markStar(i) {
+  if (starState[i]) return;
+  starState[i] = 1;
+  var s = '';
+  for (var k = 0; k < 8; k++) s += starState[k] ? '⭐' : '☆';
+  document.querySelectorAll('.topbar .stars').forEach(function (el) { el.textContent = s; });
+}
+
+/* ===== ТИТУЛ ===== */
+var titlePlayed = false;
+function playTitleVoice(after) {
+  if (titlePlayed) { if (after) setTimeout(after, 60); return; }
+  titlePlayed = true;
+  say('title_intro', after);
+}
+function startGame() {
+  var moved = false, waitTitle;
+  function goVhod() {
+    if (moved) return;
+    moved = true;
+    clearTimeout(waitTitle);
+    goScreen('scr-vhod');
+    setTimeout(function () { playVid('vVhod'); }, 350);
+  }
+  waitTitle = setTimeout(goVhod, 9000);
+  playTitleVoice(goVhod);
+}
+/* первое касание титула — сразу звучит название, не дожидаясь кнопки */
+document.getElementById('scr-title').addEventListener('pointerdown', function (e) {
+  if (e.target.closest && e.target.closest('[data-click]')) return;
+  playTitleVoice();
+}, { once: true });
+
+/* ===== ЗАДАНИЕ 1. КТО СКАЗАЛ ===== */
+var T1R = [
+  { ph: 'Я приготовила обед', who: 'mama', snd: 'v03' },
+  { ph: 'Я испекла пирог', who: 'babushka', snd: 'v04' },
+  { ph: 'Пора чинить кран', who: 'papa', snd: 'v05' },
+  { ph: 'Мяу! Я тоже хочу сосиску', who: 'murzik', snd: 'v06' }
+];
+var T1C = [
+  { who: 'mama', img: 'mama_cook', cap: 'мама' },
+  { who: 'papa', img: 'papa', cap: 'папа' },
+  { who: 'babushka', img: 'babushka', cap: 'бабушка' },
+  { who: 'murzik', img: 'murzik', cap: 'Мурзик' }
+];
+var t1i = 0, t1err = 0, t1busy = false;
+function resetT1() {
+  t1i = 0; t1err = 0; t1busy = false;
+  document.getElementById('t1rew').classList.remove('show');
+  document.getElementById('t1skip').style.display = 'none';
+  document.getElementById('t1listenBox').style.display = 'flex';
+  document.getElementById('t1grid').style.display = 'grid';
+  document.getElementById('t1grid').innerHTML = '';
+  T1C.forEach(function (c) {
+    var d = document.createElement('div');
+    d.className = 'card fadein';
+    d.dataset.who = c.who;
+    d.innerHTML = '<img src="images/' + c.img + '.jpg" alt=""><div class="cap">' + pw(c.cap) + '</div>';
+    tap(d, function () { t1pick(c.who, d); });
+    document.getElementById('t1grid').appendChild(d);
+  });
+  t1show(true);
+  say('v02', function () { say(T1R[t1i].snd); });
+}
+function t1show(noSay) {
+  var r = T1R[t1i];
+  document.getElementById('t1n').textContent = t1i + 1;
+  /* ребёнок слушает, а текст открывается только после первой ошибки */
+  document.getElementById('t1phrase').innerHTML = '🔊 Слушай…';
+  if (!noSay) say(r.snd);
+}
+function t1listen() { say(T1R[t1i].snd); }
+function t1pick(who, d) {
+  if (t1busy) return;
+  var r = T1R[t1i];
+  if (who !== r.who) {
+    t1err++;
+    document.getElementById('t1phrase').innerHTML = pw(r.ph);
+    almost(); showSad();
+    d.classList.add('shake');
+    setTimeout(function () { d.classList.remove('shake'); }, 450);
+    if (t1err >= 3) document.getElementById('t1skip').style.display = 'inline-block';
+    return;
+  }
+  t1busy = true;
+  d.classList.add('pick');
+  praise();
+  setTimeout(function () {
+    t1busy = false;
+    t1i++;
+    if (t1i >= T1R.length) { t1finish(); }
+    else { document.querySelectorAll('#t1grid .card').forEach(function (c) { c.classList.remove('pick'); }); t1show(); }
+  }, 700);
+}
+function t1finish() {
+  document.getElementById('t1grid').style.display = 'none';
+  document.getElementById('t1listenBox').style.display = 'none';
+  document.getElementById('t1rew').classList.add('show');
+  document.getElementById('t1skip').style.display = 'none';
+  praise();
+  markStar(0);
+}
+
+/* ===== ЗАДАНИЕ 2. СОБЕРИ СЛОВО ===== */
+var T2S = [
+  { w: 'кухня',   img: 'kuhnya',    syl: ['кух', 'ня'],       snd: 'v10' },
+  { w: 'бабушка', img: 'babushka',  syl: ['ба', 'буш', 'ка'], snd: 'word_babushka' },
+  { w: 'дедушка', img: 'dedushka',  syl: ['де', 'душ', 'ка'], snd: 'word_dedushka' }
+];
+var t2wi = 0, t2err = 0, t2busy = false;
+var T2W = [], T2FILL = [];
+function t2isV(ch) { return 'аеёиоуыэюя'.indexOf(ch) >= 0; }
+function resetT2() {
+  t2wi = 0; t2err = 0; t2busy = false;
+  document.getElementById('t2rew').classList.remove('show');
+  document.getElementById('t2skip').style.display = 'none';
+  document.getElementById('t2body').style.display = 'block';
+  t2loadWord();
+  say('v08');
+}
+function t2loadWord() {
+  var cur = T2S[t2wi];
+  T2W = cur.w.split('');
+  document.getElementById('t2step').textContent = t2wi + 1;
+  var pic = document.getElementById('t2pic');
+  if (cur.img) { pic.src = 'images/' + cur.img + '.jpg'; pic.style.display = 'block'; }
+  else { pic.style.display = 'none'; }
+  document.getElementById('t2s1').style.display = 'flex';
+  document.getElementById('t2s2').style.display = 'none';
+  buildT2slots();
+  setTimeout(function () {
+    Array.prototype.forEach.call(document.querySelectorAll('#t2tiles .tile'), function (el) { el.classList.add('point'); });
+  }, 400);
+}
+function buildT2slots() {
+  T2FILL = T2W.map(function (ch) { return t2isV(ch); });
+  var slots = document.getElementById('t2slots');
+  slots.innerHTML = '';
+  T2W.forEach(function (ch) {
+    var d = document.createElement('div');
+    if (t2isV(ch)) {
+      d.className = 'slot2 pre';
+      d.innerHTML = pw(ch);
+    } else {
+      d.className = 'slot2';
+      d.innerHTML = '<span class="ghost">' + pw(ch) + '</span>';
+    }
+    slots.appendChild(d);
+  });
+  var tl = document.getElementById('t2tiles');
+  tl.innerHTML = '';
+  var cons = [];
+  T2W.forEach(function (ch) { if (!t2isV(ch)) cons.push(ch); });
+  shuffle(cons).forEach(function (ch) {
+    var b = document.createElement('button');
+    b.className = 'tile';
+    b.innerHTML = pw(ch);
+    b.dataset.ch = ch;
+    tl.appendChild(b);
+  });
+  t2progress();
+  var sc = document.getElementById('scr-t2');
+  if (!sc.dataset.bound) {
+    sc.dataset.bound = '1';
+    sc.addEventListener('pointerdown', function (e) { t2hit(e.clientX, e.clientY, e.target); });
+    sc.addEventListener('click', function (e) { t2hit(e.clientX, e.clientY, e.target); });
+  }
+}
+function t2progress() {
+  var el = document.getElementById('t2prog');
+  if (!el) return;
+  var total = T2W.filter(function (ch) { return !t2isV(ch); }).length;
+  var done = T2FILL.filter(function (v, i) { return v && !t2isV(T2W[i]); }).length;
+  el.textContent = 'Поставлено: ' + done + ' из ' + total;
+}
+var t2lastHit = 0;
+function t2hit(x, y, tg) {
+  var t = Date.now();
+  if (t - t2lastHit < 300) return;
+  var direct = (tg && tg.closest) ? tg.closest('.tile') : null;
+  if (direct && direct.style.visibility !== 'hidden') { t2lastHit = t; t2pick(direct); return; }
+  var row = document.getElementById('t2tiles').getBoundingClientRect();
+  if (y < row.top - 150) return;
+  var best = null, bd = 1e9;
+  Array.prototype.forEach.call(document.querySelectorAll('#t2tiles .tile'), function (el) {
+    if (el.style.visibility === 'hidden') return;
+    var r = el.getBoundingClientRect();
+    var d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2));
+    if (d < bd) { bd = d; best = el; }
+  });
+  if (best && bd < 320) { t2lastHit = t; t2pick(best); }
+}
+function t2pick(b) {
+  if (b.style.visibility === 'hidden') return;
+  var ch = b.dataset.ch;
+  var idx = -1;
+  for (var i = 0; i < T2W.length; i++) {
+    if (!T2FILL[i] && T2W[i] === ch) { idx = i; break; }
+  }
+  if (idx < 0) {
+    t2err++;
+    almost(); showSad();
+    b.classList.add('shake');
+    setTimeout(function () { b.classList.remove('shake'); }, 450);
+    if (t2err >= 3) document.getElementById('t2skip').style.display = 'inline-block';
+    return;
+  }
+  var slots = document.querySelectorAll('#t2slots .slot2');
+  slots[idx].innerHTML = pw(ch);
+  slots[idx].classList.add('just');
+  b.style.visibility = 'hidden';
+  T2FILL[idx] = true;
+  try { tone(920, 0.14, 'sine', 0.28); } catch (e) {}
+  try { tone(1380, 0.10, 'sine', 0.16); } catch (e) {}
+  t2progress();
+  var done = T2FILL.every(function (x) { return x; });
+  if (done) t2toSyllables();
+}
+function t2toSyllables() {
+  var cur = T2S[t2wi];
+  document.getElementById('t2s1').style.display = 'none';
+  document.getElementById('t2s2').style.display = 'flex';
+  document.getElementById('t2done').textContent = 'Слово собрано!';
+  var pic2 = document.getElementById('t2p2');
+  if (cur.img) { pic2.src = 'images/' + cur.img + '.jpg'; pic2.style.display = 'block'; }
+  else { pic2.style.display = 'none'; }
+  document.getElementById('t2word2').innerHTML = cur.syl.map(function (x) { return pw(x); }).join(' - ');
+  document.getElementById('t2ask').textContent = 'Найди первый слог';
+  var box = document.getElementById('t2syl');
+  box.innerHTML = '';
+  shuffle(cur.syl.slice()).forEach(function (s) {
+    var b = document.createElement('button');
+    b.className = 'opt';
+    b.style.fontSize = 'clamp(26px,6.4vw,38px)';
+    b.innerHTML = pw(s);
+    tap(b, function () { t2syl(s, b); });
+    box.appendChild(b);
+  });
+  if (cur.snd) say(cur.snd, function () { say('v09'); }); else say('v09');
+}
+function t2syl(s, b) {
+  if (t2busy) return;
+  var cur = T2S[t2wi];
+  if (s !== cur.syl[0]) {
+    t2err++; almost(); showSad();
+    b.classList.add('shake'); setTimeout(function () { b.classList.remove('shake'); }, 450);
+    if (t2err >= 3) document.getElementById('t2skip').style.display = 'inline-block';
+    return;
+  }
+  t2busy = true;
+  b.classList.add('pick');
+  praise();
+  document.getElementById('t2ask').textContent = 'Верно! ';
+  setTimeout(function () {
+    t2busy = false;
+    t2wi++;
+    if (t2wi >= T2S.length) t2finish(); else t2loadWord();
+  }, 1500);
+}
+function t2finish() {
+  document.getElementById('t2body').style.display = 'none';
+  document.getElementById('t2rew').classList.add('show');
+  document.getElementById('t2skip').style.display = 'none';
+  praise();
+  markStar(1);
+}
+
+/* ===== ЗАДАНИЕ 3. ЛАБИРИНТ ===== */
+var RUNS = [
+  { map: ['S..#.', '##.#.', '.....', '.###.', '....G'], goal: 'кухня',   small: false },
+  { map: ['S..#..', '##.#.#', '.....#', '.###.#', '...#..', '##...G'], goal: 'клубок', small: true }
+];
+var t3run = 0, t3pos = [0, 0], t3err = 0, t3busy = false;
+
+function resetT3() {
+  t3run = 0; t3err = 0; t3busy = false;
+  document.getElementById('t3rew').classList.remove('show');
+  document.getElementById('t3skip').style.display = 'none';
+  document.getElementById('t3body').style.display = 'flex';
+  buildT3();
+  say('v12');
+}
+function t3open(run, r, c) {
+  if (r < 0 || c < 0 || r >= run.map.length || c >= run.map[0].length) return false;
+  return run.map[r][c] !== '#';
+}
+function buildT3() {
+  var run = RUNS[t3run];
+  var rows = run.map.length, cols = run.map[0].length;
+  document.getElementById('t3run').textContent = t3run + 1;
+  document.getElementById('t3hero').src = (t3run === 0) ? 'images/yasha_ura.jpg' : 'images/murzik.jpg';
+  document.getElementById('t3title').textContent = (t3run === 0) ? 'Помоги Яше добраться' : 'Помоги Мурзику добраться';
+  document.getElementById('t3goal').textContent = (t3run === 0) ? 'Яша идёт на кухню' : 'Мурзик бежит к клубку ниток';
+  var gi = document.getElementById('t3goalimg');
+  gi.src = (t3run === 0) ? 'images/kuhnya.jpg' : 'images/klubki.jpg';
+  gi.style.display = 'block';
+  gi.style.height = (t3run === 0) ? '9vh' : '7vh';
+  var g = document.getElementById('t3maze');
+  g.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)';
+  g.classList.toggle('small', !!run.small);
+  g.innerHTML = '';
+  for (var r = 0; r < rows; r++) {
+    for (var c = 0; c < cols; c++) {
+      var ch = run.map[r][c];
+      var d = document.createElement('div');
+      d.className = 'cell' + (ch === '#' ? ' wall' : '');
+      d.id = 'mc' + r + '_' + c;
+      if (ch === 'G') d.innerHTML = '<img class="goalpic" src="images/' + (t3run === 0 ? 'kuhnya_cell' : 'klubki') + '.jpg" alt="">';
+      g.appendChild(d);
+    }
+  }
+  t3pos = [0, 0];
+  for (var r2 = 0; r2 < rows; r2++) {
+    var idx = run.map[r2].indexOf('S');
+    if (idx >= 0) { t3pos = [r2, idx]; break; }
+  }
+  t3draw();
+}
+function t3draw() {
+  Array.prototype.forEach.call(document.querySelectorAll('#t3maze .yasha'), function (e) { e.remove(); });
+  var cell = document.getElementById('mc' + t3pos[0] + '_' + t3pos[1]);
+  if (!cell) return;
+  var img = document.createElement('img');
+  img.className = 'yasha pop';
+  img.src = (t3run === 0) ? 'images/yasha_ura.jpg' : 'images/murzik.jpg';
+  cell.appendChild(img);
+}
+function t3move(dr, dc) {
+  if (t3busy) return;
+  var run = RUNS[t3run];
+  var nr = t3pos[0] + dr, nc = t3pos[1] + dc;
+  if (!t3open(run, nr, nc)) {
+    t3err++; almost(); showSad();
+    var w = document.getElementById('mc' + nr + '_' + nc);
+    if (w) { w.classList.add('flash'); setTimeout(function () { w.classList.remove('flash'); }, 500); }
+    if (t3err >= 3) document.getElementById('t3skip').style.display = 'inline-block';
+    return;
+  }
+  t3pos = [nr, nc];
+  t3draw();
+  try { tone(680, 0.09, 'sine', 0.18); } catch (e) {}
+  if (run.map[nr][nc] === 'G') {
+    t3busy = true;
+    setTimeout(function () {
+      t3busy = false;
+      if (t3run === 0) { t3run = 1; t3err = 0; say('v13'); buildT3(); }
+      else t3finish();
+    }, 900);
+  }
+}
+function t3finish() {
+  document.getElementById('t3body').style.display = 'none';
+  document.getElementById('t3rew').classList.add('show');
+  document.getElementById('t3skip').style.display = 'none';
+  praise();
+  markStar(2);
+}
+
+
+/* ===== ЗАДАНИЕ 4. КЛЮЧИКИ ===== */
+var T4R = [
+  { lock: 12, ok: '7 + 5', bad: ['6 + 7', '9 + 5'] },
+  { lock: 11, ok: '9 + 2', bad: ['8 + 5', '6 + 6'] },
+  { lock: 14, ok: '8 + 6', bad: ['9 + 6', '7 + 6'] },
+  { lock: 9,  ok: '15 − 6', bad: ['12 − 4', '14 − 7'] },
+  { lock: 19, ok: '15 + 4', bad: ['14 + 4', '16 + 4'] }
+];
+var t4i = 0, t4err = 0, t4busy = false;
+function resetT4() {
+  t4i = 0; t4err = 0; t4busy = false;
+  document.getElementById('t4rew').classList.remove('show');
+  document.getElementById('t4skip').style.display = 'none';
+  document.getElementById('t4body').style.display = 'flex';
+  buildT4();
+  say('v15');
+}
+function buildT4() {
+  var r = T4R[t4i];
+  document.getElementById('t4i').textContent = t4i + 1;
+  document.getElementById('t4num').textContent = r.lock;
+  document.getElementById('t4lock').classList.remove('open');
+  document.getElementById('t4expr').textContent = '';
+  var box = document.getElementById('t4keys');
+  box.innerHTML = '';
+  shuffle([r.ok].concat(r.bad)).forEach(function (expr) {
+    var b = document.createElement('button');
+    b.className = 'key';
+    b.innerHTML = '<div class="expr">' + expr + '</div><div class="kr">🔑</div>';
+    tap(b, function () { t4pick(expr, b); });
+    box.appendChild(b);
+  });
+}
+function t4pick(expr, b) {
+  if (t4busy) return;
+  var r = T4R[t4i];
+  if (expr !== r.ok) {
+    t4err++; almost(); showSad();
+    b.classList.add('shake'); setTimeout(function () { b.classList.remove('shake'); }, 450);
+    if (t4err >= 3) document.getElementById('t4skip').style.display = 'inline-block';
+    return;
+  }
+  t4busy = true;
+  document.getElementById('t4lock').classList.add('open');
+  document.getElementById('t4expr').textContent = expr + ' = ' + r.lock;
+  praise();
+  setTimeout(function () {
+    t4busy = false;
+    t4i++;
+    if (t4i >= T4R.length) t4finish(); else buildT4();
+  }, 900);
+}
+function t4finish() {
+  document.getElementById('t4body').style.display = 'none';
+  document.getElementById('t4rew').classList.add('show');
+  document.getElementById('t4skip').style.display = 'none';
+  praise();
+  markStar(3);
+}
+
+/* ===== ЗАДАНИЕ 5. СКОРОГОВОРКА ===== */
+function t5init() {
+  document.getElementById('t5text').innerHTML = pw('В семье семь я, вся наша семья.');
+  say('v18');            /* «Повтори три раза! Сначала медленно, потом быстрее» */
+  var v = document.getElementById('vSkor');
+  if (!v.dataset.bound) {
+    v.dataset.bound = '1';
+    v.addEventListener('ended', function () {
+      document.getElementById('t5secret').style.display = 'block';
+      markStar(4);
+    });
+  }
+}
+
+/* ===== ЗАДАНИЕ 6. ЗАДАЧКИ ===== */
+var T6R = [
+  { task: 'Мама испекла шесть пирожков с яблоками и четыре с капустой. Сколько всего?',
+    left: [['pirozhok1', 6], ['pirozhok2', 4]], snd: 'v21',
+    steps: [{ expr: '6 + 4 = ?', ok: 10, opts: [9, 10, 11], line: '6 + 4 = 10', snd: 'v21a' }] },
+  { task: 'В вазе было девять конфет. Три конфеты съели. Сколько осталось?',
+    left: [['konfeta', 9]], eaten: 3, snd: 'v22',
+    steps: [{ expr: '9 − 3 = ?', ok: 6, opts: [5, 6, 7], line: '9 − 3 = 6', snd: 'v22a' }] },
+  { task: 'В коробке пять кукол и четыре мишки. Двух мишек подарили. Сколько игрушек осталось?',
+    left: [['kukla', 5], ['mishka', 4]], eaten: 2, eatLast: true, snd: 'v23',
+    steps: [
+      { expr: '5 + 4 = ?', ok: 9, opts: [8, 9, 10], line: '1) 5 + 4 = 9', hint: 'Сначала узнаем, сколько всего игрушек', snd: 'v23a' },
+      { expr: '9 − 2 = ?', ok: 7, opts: [6, 7, 8], line: '2) 9 − 2 = 7', hint: 'Теперь двух мишек подарили', snd: 'v23b' }
+    ] }
+];
+var t6i = 0, t6st = 0, t6err = 0, t6busy = false, t6all = [];
+function resetT6() {
+  t6i = 0; t6st = 0; t6err = 0; t6busy = false;
+  document.getElementById('t6rew').classList.remove('show');
+  document.getElementById('t6skip').style.display = 'none';
+  document.getElementById('t6body').style.display = 'flex';
+  buildT6(true);
+  say('v20', function () { say(T6R[t6i].snd); });
+}
+function buildT6(noSay) {
+  var r = T6R[t6i];
+  t6st = 0;
+  document.getElementById('t6i').textContent = t6i + 1;
+  document.getElementById('t6task').textContent = r.task;
+  var box = document.getElementById('t6items');
+  box.innerHTML = '';
+  var all = [], groups = [];
+  r.left.forEach(function (g) {
+    var arr = [];
+    for (var k = 0; k < g[1]; k++) {
+      var im = document.createElement('img');
+      im.className = 'item fadein';
+      im.src = 'images/' + g[0] + '.jpg';
+      all.push(im);
+      arr.push(im);
+    }
+    groups.push(arr);
+  });
+  t6all = all;
+  groups.forEach(function (arr, gi) {
+    var add = function () { arr.forEach(function (im) { box.appendChild(im); }); };
+    if (gi === 0) add();
+    else setTimeout(add, 750 * gi);      /* вторая группа появляется на глазах */
+  });
+  document.getElementById('t6sol').innerHTML = '';
+  t6showStep();
+  if (!noSay) say(r.snd);
+}
+function t6applyEaten() {
+  var r = T6R[t6i];
+  if (!r.eaten) return;
+  /* в два действия мишек «забирают» только на втором шаге */
+  var show = (r.steps.length === 1) || (t6st >= 1);
+  t6all.forEach(function (im) { im.classList.remove('eaten'); });
+  if (!show) return;
+  var n = r.eaten;
+  for (var i = t6all.length - 1; i >= 0 && n > 0; i--, n--) t6all[i].classList.add('eaten');
+}
+function t6showStep() {
+  var r = T6R[t6i], st = r.steps[t6st];
+  t6applyEaten();
+  document.getElementById('t6expr').textContent = st.hint ? st.hint : '';
+  document.getElementById('t6ask2').textContent = st.expr;
+  var o = document.getElementById('t6opts');
+  o.innerHTML = '';
+  shuffle(st.opts.slice()).forEach(function (v) {
+    var b = document.createElement('button');
+    b.className = 'opt';
+    b.textContent = v;
+    tap(b, function () { t6pick(v, b); });
+    o.appendChild(b);
+  });
+}
+function t6pick(v, b) {
+  if (t6busy) return;
+  var r = T6R[t6i], st = r.steps[t6st];
+  if (v !== st.ok) {
+    t6err++; almost(); showSad();
+    b.classList.add('shake'); setTimeout(function () { b.classList.remove('shake'); }, 450);
+    if (t6err >= 3) document.getElementById('t6skip').style.display = 'inline-block';
+    return;
+  }
+  t6busy = true;
+  b.classList.add('pick');
+  /* строка решения появляется сразу, как только решён этот шаг */
+  var p = document.createElement('p');
+  p.className = 'expr';
+  p.style.fontSize = 'clamp(22px,5.6vw,34px)';
+  p.style.margin = '2px 0';
+  p.textContent = st.line;
+  document.getElementById('t6sol').appendChild(p);
+  document.getElementById('t6ask2').textContent = '';
+  var next = function () {
+    t6busy = false;
+    if (t6st < r.steps.length - 1) { t6st++; t6showStep(); return; }
+    t6i++;
+    if (t6i >= T6R.length) t6finish(); else buildT6();
+  };
+  if (st.snd) {
+    var guard = setTimeout(next, 9000);   /* страховка, если звук не заиграл */
+    playSound(st.snd, function () { clearTimeout(guard); next(); });
+  } else {
+    praise();
+    setTimeout(next, 1100);
+  }
+}
+function t6finish() {
+  document.getElementById('t6body').style.display = 'none';
+  document.getElementById('t6rew').classList.add('show');
+  document.getElementById('t6skip').style.display = 'none';
+  praise();
+  markStar(5);
+}
+
+/* ===== ЗАДАНИЕ 7. СОБЕРИ КАРТИНКУ ===== */
+var PUZ = [
+  { full: 'dom.jpg', pre: 'dom' },
+  { full: 'semya.jpg', pre: 'sem' }
+];
+var t7stage = 0, t7sel = null, t7placed = 0, t7err = 0, t7busy = false;
+function resetT7() {
+  t7stage = 0; t7sel = null; t7placed = 0; t7err = 0; t7busy = false;
+  document.getElementById('t7rew').classList.remove('show');
+  document.getElementById('t7skip').style.display = 'none';
+  document.getElementById('t7body').style.display = 'flex';
+  buildT7();
+  say('v25');
+}
+function buildT7() {
+  var st = PUZ[t7stage];
+  document.getElementById('t7stage').textContent = t7stage + 1;
+  document.getElementById('t7n').textContent = t7placed;
+  var g = document.getElementById('t7grid');
+  g.innerHTML = '';
+  var ghost = document.createElement('div');
+  ghost.className = 'ghost';
+  ghost.style.backgroundImage = 'url(images/' + st.full + ')';
+  g.appendChild(ghost);
+  /* сначала показываем, что собираем */
+  var peek = document.createElement('img');
+  peek.className = 'puzpeek';
+  peek.src = 'images/' + st.full;
+  g.appendChild(peek);
+  setTimeout(function () { if (peek.parentNode) peek.parentNode.removeChild(peek); }, 1200);
+  for (var i = 0; i < 9; i++) {
+    var c = document.createElement('div');
+    c.className = 'puzcell';
+    c.dataset.i = i;
+    tap(c, function () { t7cell(this); });
+    g.appendChild(c);
+  }
+  var tray = document.getElementById('t7tray');
+  tray.innerHTML = '';
+  shuffle([0,1,2,3,4,5,6,7,8]).forEach(function (i) {
+    var im = document.createElement('img');
+    im.className = 'piece fadein';
+    im.src = 'images/' + st.pre + (i + 1) + '.jpg';
+    im.dataset.i = i;
+    tap(im, function () { t7pick(this); });
+    tray.appendChild(im);
+  });
+}
+function t7pick(im) {
+  if (t7busy) return;
+  document.querySelectorAll('.piece.sel').forEach(function (p) { p.classList.remove('sel'); });
+  t7sel = parseInt(im.dataset.i, 10);
+  im.classList.add('sel');
+}
+function t7cell(cell) {
+  if (t7busy || t7sel === null) return;
+  if (cell.classList.contains('done')) return;
+  var i = parseInt(cell.dataset.i, 10);
+  if (i !== t7sel) {
+    t7err++; almost(); showSad();
+    cell.classList.add('shake');
+    setTimeout(function () { cell.classList.remove('shake'); }, 450);
+    if (t7err >= 3) document.getElementById('t7skip').style.display = 'inline-block';
+    return;
+  }
+  var st = PUZ[t7stage];
+  cell.innerHTML = '<img src="images/' + st.pre + (t7sel + 1) + '.jpg" alt="">';
+  cell.classList.add('done');
+  var piece = document.querySelector('.piece[data-i="' + t7sel + '"]');
+  if (piece) piece.remove();
+  t7sel = null;
+  t7placed++;
+  document.getElementById('t7n').textContent = t7placed;
+  praise();
+  if (t7placed === 9) {
+    t7busy = true;
+    setTimeout(function () {
+      t7busy = false;
+      if (t7stage === 0) {
+        t7stage = 1; t7placed = 0; t7err = 0;
+        buildT7();
+      } else t7finish();
+    }, 800);
+  }
+}
+function t7finish() {
+  document.getElementById('t7body').style.display = 'none';
+  document.getElementById('t7rew').classList.add('show');
+  document.getElementById('t7skip').style.display = 'none';
+  praise();
+  markStar(6);
+}
+
+/* ===== ЗАДАНИЕ 8. ОРКЕСТР ===== */
+var AC = null;
+function ac() { if (!AC) { var C = window.AudioContext || window.webkitAudioContext; AC = new C(); } if (AC.state === 'suspended') AC.resume(); return AC; }
+function tone(freq, dur, type, vol) {
+  var c = ac();
+  var o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.value = freq;
+  o.connect(g); g.connect(c.destination);
+  var t = c.currentTime;
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(vol, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.onended = function () { var k = tones.indexOf(o); if (k >= 0) tones.splice(k, 1); };
+  tones.push(o);
+  o.start(t); o.stop(t + dur + 0.03);
+}
+var ORCH = [
+  { img: 'mama.jpg', name: 'мама', play: function () { tone(240, 0.30, 'triangle', 0.85); tone(360, 0.22, 'sine', 0.5); tone(720, 0.12, 'sine', 0.3); } },
+  { img: 'papa.jpg', name: 'папа', play: function () { tone(760, 0.12, 'square', 0.4); tone(380, 0.10, 'square', 0.25); } },
+  { img: 'babushka.jpg', name: 'бабушка', play: function () { tone(1760, 0.32, 'sine', 0.6); tone(2640, 0.18, 'sine', 0.25); } }
+];
+var T8R = [[0,0,2],[1,1,0],[0,1,2,2],[0,2,1,0,2]];
+var t8i = 0, t8seq = [], t8err = 0, t8busy = false, t8timer = null;
+function resetT8() {
+  t8i = 0; t8seq = []; t8err = 0; t8busy = false; clearTimeout(t8timer);
+  document.getElementById('t8rew').classList.remove('show');
+  document.getElementById('t8skip').style.display = 'none';
+  document.getElementById('t8body').style.display = 'flex';
+  var box = document.getElementById('t8btns');
+  box.innerHTML = '';
+  ORCH.forEach(function (o, i) {
+    var b = document.createElement('button');
+    b.className = 'orchbtn';
+    b.innerHTML = '<img src="images/' + o.img + '" alt="' + o.name + '">';
+    tap(b, function () { t8tap(i); });
+    box.appendChild(b);
+  });
+  buildT8();
+  say('v27');
+}
+function buildT8() {
+  document.getElementById('t8i').textContent = t8i + 1;
+  t8seq = [];
+  var strip = document.getElementById('t8strip');
+  strip.innerHTML = '';
+  document.getElementById('t8hint').style.display = 'none';
+  document.getElementById('t8strip').innerHTML = '';
+}
+function t8play() {
+  if (t8busy) return;
+  try { ac(); } catch (e) {}
+  t8busy = true;
+  t8seq = [];
+  var r = T8R[t8i];
+  var btns = document.querySelectorAll('.orchbtn');
+  var strip = document.getElementById('t8strip');
+  strip.innerHTML = '';
+  r.forEach(function (v, idx) {
+    var im = document.createElement('img');
+    im.src = 'images/' + ORCH[v].img;
+    strip.appendChild(im);
+  });
+  r.forEach(function (v, idx) {
+    var t = idx * 620;
+    voiceTimers.push(setTimeout(function () {
+      ORCH[v].play();
+      btns[v].classList.add('beat');
+      voiceTimers.push(setTimeout(function () { btns[v].classList.remove('beat'); }, 300));
+    }, t));
+  });
+  voiceTimers.push(setTimeout(function () { t8busy = false; }, r.length * 620 + 300));
+}
+function t8tap(i) {
+  if (t8busy) return;
+  var btn = document.querySelectorAll('.orchbtn')[i];
+  btn.classList.add('beat');
+  setTimeout(function () { btn.classList.remove('beat'); }, 220);
+  ORCH[i].play();
+  var r = T8R[t8i];
+  var pos = t8seq.length;
+  if (i !== r[pos]) {
+    t8err++; almost(); showSad();
+    document.getElementById('t8hint').textContent = 'Почти! Нажми «Послушать ритм» и повторяй';
+    document.getElementById('t8hint').style.display = 'block';
+    t8seq = [];
+    if (t8err >= 3) document.getElementById('t8skip').style.display = 'inline-block';
+    setTimeout(t8play, 700);
+    return;
+  }
+  t8seq.push(i);
+  var hint = document.getElementById('t8hint');
+  if (hint.style.display !== 'none') hint.textContent = 'Повторяй: ' + t8seq.length + ' из ' + r.length;
+  if (t8seq.length === r.length) {
+    praise();
+    setTimeout(function () {
+      t8i++; t8err = 0;
+      if (t8i >= T8R.length) t8finish(); else buildT8();
+    }, 700);
+  }
+}
+function t8finish() {
+  document.getElementById('t8body').style.display = 'none';
+  document.getElementById('t8rew').classList.add('show');
+  document.getElementById('t8skip').style.display = 'none';
+  praise();
+  markStar(7);
+}
+
+/* ===== ФИНАЛ. СЕМЕЙНОЕ ДЕЛО ===== */
+var DEEDS = [
+  ['posuda.jpg', 'помыть посуду', 'deed1'],
+  ['cvety.jpg', 'полить цветы', 'deed3'],
+  ['ubrat_igrushki.jpg', 'убрать игрушки', 'deed2'],
+  ['yasha_ura.jpg', 'поиграть с Яшей', 'deed4']
+];
+function buildDeeds() {
+  var box = document.getElementById('deeds');
+  if (box.dataset.done) return;
+  box.dataset.done = '1';
+  DEEDS.forEach(function (d) {
+    var c = document.createElement('div');
+    c.className = 'deed fadein';
+    c.innerHTML = '<img src="images/' + d[0] + '" alt=""><span>' + d[1] + '</span>';
+    tap(c, function () {
+      document.querySelectorAll('.deed').forEach(function (x) { x.classList.remove('on'); });
+      c.classList.add('on');
+      document.getElementById('deedDone').style.display = 'block';
+      if (d[2]) say(d[2]); else praise();
+    });
+    box.appendChild(c);
+  });
+  say('v29');
+}
+
+/* кнопка «Сыграть ещё раз» после звёздочки */
+var vZ = document.getElementById('vZvez');
+vZ.addEventListener('ended', function () { document.getElementById('againBtn').style.display = 'inline-block'; });
+setTimeout(function () { if (curScreen === 'scr-final') document.getElementById('againBtn').style.display = 'inline-block'; }, 12000);
+
+
+/* кнопки: переносим inline-onclick в обработчики, чтобы на телефоне касание
+   срабатывало сразу и без потерь */
+document.querySelectorAll('[data-click]').forEach(function (el) {
+  var code = el.getAttribute('data-click');
+  el.removeAttribute('onclick');
+  tap(el, new Function(code));
+});
+
+
+window.show = showScreen;
+
+/* логотип на титуле */
+var lv = document.getElementById('logoV');
+try { lv.play().catch(function () {}); } catch (e) {}
+</script>
+</body>
+</html>
